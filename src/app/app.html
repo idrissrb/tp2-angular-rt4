@@ -1,34 +1,8 @@
-<nav class="navbar navbar-expand bg-body-tertiary border rounded mb-4 px-3">
-  <span class="navbar-brand">CvTech</span>
-  <ul class="navbar-nav flex-wrap">
-    @for (p of pages; track p.id) {
-      <li class="nav-item">
-        <button
-          type="button"
-          class="nav-link btn btn-link"
-          [class.active]="page() === p.id"
-          (click)="page.set(p.id)"
-        >
-          {{ p.label }}
-        </button>
-      </li>
-    }
-  </ul>
-</nav>
+<app-header />
 
 <main>
-  @switch (page()) {
-    @case ('color') { <app-color /> }
-    @case ('ttc') { <app-ttc /> }
-    @case ('cv') { <app-cv /> }
-    @case ('mini-word') { <app-mini-word /> }
-    @case ('rainbow') { <app-rainbow-demo /> }
-    @case ('todo') {
-      <h3>Exercice 7 : Todo</h3>
-      <div class="col-md-6"><app-todo /></div>
-    }
-    @case ('week-todo') { <app-week-todo /> }
-  }
+  <!-- partie variable : le composant associé à la route -->
+  <router-outlet />
 </main>
 
 <hr class="mt-5" />
