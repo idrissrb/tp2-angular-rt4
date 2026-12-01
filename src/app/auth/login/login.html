@@ -6,11 +6,28 @@
       <div class="mb-3">
         <label for="email" class="form-label">Email</label>
         <input id="email" type="email" class="form-control" [formField]="loginForm.email" />
+        <!-- n'apparait que si l'utilisateur a accédé (touched) ou modifié (dirty) le champ email -->
+        @let emailState = loginForm.email();
+        @if (emailState.invalid() && (emailState.touched() || emailState.dirty())) {
+          <div class="form-text text-danger">
+            @for (error of emailState.errors(); track error.kind) {
+              <div>{{ error.message }}</div>
+            }
+          </div>
+        }
       </div>
 
       <div class="mb-3">
         <label for="password" class="form-label">Password</label>
         <input id="password" type="password" class="form-control" [formField]="loginForm.password" />
+        @let passwordState = loginForm.password();
+        @if (passwordState.invalid() && (passwordState.touched() || passwordState.dirty())) {
+          <div class="form-text text-danger">
+            @for (error of passwordState.errors(); track error.kind) {
+              <div>{{ error.message }}</div>
+            }
+          </div>
+        }
       </div>
 
       <!-- binding sur la propriété disabled : cliquable uniquement si le formulaire est valide -->
