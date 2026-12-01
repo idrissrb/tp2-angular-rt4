@@ -1,13 +1,16 @@
 import { Component, input, output } from '@angular/core';
 import { Cv } from '../model/cv';
 
+import { DefaultImagePipe } from '../pipes/default-image.pipe';
+
 @Component({
   selector: 'app-item',
+  imports: [DefaultImagePipe],
   template: `
     <div class="d-flex align-items-center gap-2 p-2 item" (click)="onClick()">
       <img
         class="rounded-circle avatar"
-        [src]="cv().path || 'images/cv.svg'"
+        [src]="cv().path | defaultImage"
         [alt]="cv().firstname"
       />
       <span>{{ cv().firstname }} {{ cv().name }}</span>

@@ -4,6 +4,7 @@ import { CvService } from '../services/cv.service';
 import { Liste } from '../liste/liste';
 import { Detail } from '../detail/detail';
 import { Embauche } from '../embauche/embauche';
+import { ToastService } from '../../toast/toast.service';
 
 /**
  * Composant "intelligent" de la feature Cv.
@@ -32,9 +33,24 @@ import { Embauche } from '../embauche/embauche';
 })
 export class CvComponent {
   private cvService = inject(CvService);
+  private toastService = inject(ToastService);
 
-  cvs = this.cvService.getCvs();
+  cvs = signal<Cv[]>([]);
   selectedCv = signal<Cv | null>(null);
+
+  constructor() {
+    this.cvService.getCvs().subscribe({
+      next: (cvs) => this.cvs.set(cvs),
+      error: () => {
+        // en cas d'erreur : on affiche les FakeCvs et un toast d'erreur
+        this.cvs.set(this.cvService.getFakeCvs());
+        this.toastService.show(
+          "Problème de connexion à l'API : les données affichées sont fictives.",
+          'danger',
+        );
+      },
+    });
+  }
 
   onSelectCv(cv: Cv) {
     this.selectedCv.set(cv);

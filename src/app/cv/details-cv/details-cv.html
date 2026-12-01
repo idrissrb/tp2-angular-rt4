@@ -4,7 +4,7 @@
       <h4 class="mb-0">Détails du cv</h4>
     </div>
     <div class="card-body">
-      <img class="rounded-circle mb-3 avatar" [src]="cv.path || 'images/cv.svg'" [alt]="cv.firstname" />
+      <img class="rounded-circle mb-3 avatar" [src]="cv.path | defaultImage" [alt]="cv.firstname" />
       <h5 class="card-title">{{ cv.firstname }} {{ cv.name }}</h5>
       <h6 class="card-subtitle mb-3 text-muted">{{ cv.job }}</h6>
       <ul class="list-group list-group-flush text-start">

@@ -3,14 +3,17 @@ import { Router } from '@angular/router';
 import { Cv } from '../model/cv';
 import { EmbaucheService } from '../services/embauche.service';
 
+import { DefaultImagePipe } from '../pipes/default-image.pipe';
+
 @Component({
   selector: 'app-detail',
+  imports: [DefaultImagePipe],
   template: `
     <div class="card text-center">
       <div class="card-body">
         <img
           class="rounded-circle mb-3 avatar"
-          [src]="cv().path || 'images/cv.svg'"
+          [src]="cv().path | defaultImage"
           [alt]="cv().firstname"
         />
         <h5 class="card-title">{{ cv().firstname }} {{ cv().name }}</h5>

@@ -1,31 +1,47 @@
-import { Service, signal } from '@angular/core';
+import { inject, Service } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { Cv } from '../model/cv';
+import { API } from '../../config/api.config';
 
-/** Gère les Cvs : pour le moment c'est lui qui contient la liste des cvs */
+/** Gère les Cvs : ils sont récupérés depuis l'API, les FakeCvs servent de secours */
 @Service()
 export class CvService {
-  readonly #cvs = signal<Cv[]>([
+  private http = inject(HttpClient);
+
+  /** FakeCvs : affichés si l'API ne répond pas */
+  #fakeCvs: Cv[] = [
     new Cv(1, 'Ben Salah', 'Amine', 24, '11223344', 'Développeur Angular', ''),
     new Cv(2, 'Trabelsi', 'Sarra', 27, '22334455', 'Designer UI/UX', ''),
     new Cv(3, 'Gharbi', 'Youssef', 31, '33445566', 'DevOps', ''),
     new Cv(4, 'Mansour', 'Ines', 29, '44556677', 'Data Analyst', ''),
     new Cv(5, 'Jaziri', 'Mehdi', 35, '55667788', 'Chef de projet', ''),
-  ]);
+  ];
 
-  /** Retourne la liste des cvs */
-  getCvs() {
-    return this.#cvs.asReadonly();
+  /** Retourne la liste des FakeCvs */
+  getFakeCvs(): Cv[] {
+    return this.#fakeCvs;
   }
 
-  /** Retourne le cv d'id donné, ou undefined s'il n'existe pas */
-  getCvById(id: number): Cv | undefined {
-    return this.#cvs().find((cv) => cv.id === id);
+  /** Retourne le FakeCv d'id donné, ou undefined s'il n'existe pas */
+  getFakeCvById(id: number): Cv | undefined {
+    return this.#fakeCvs.find((cv) => cv.id === id);
   }
 
-  /** Supprime un cv de la liste */
-  deleteCv(cv: Cv): boolean {
-    const exists = this.#cvs().some((c) => c.id === cv.id);
-    this.#cvs.update((cvs) => cvs.filter((c) => c.id !== cv.id));
+  /** Récupère la liste des cvs depuis l'API */
+  getCvs(): Observable<Cv[]> {
+    return this.http.get<Cv[]>(API.cv);
+  }
+
+  /** Récupère un cv depuis l'API */
+  getCvById(id: number): Observable<Cv> {
+    return this.http.get<Cv>(API.cv + id);
+  }
+
+  /** Supprime un FakeCv */
+  deleteFakeCv(cv: Cv): boolean {
+    const exists = this.#fakeCvs.some((c) => c.id === cv.id);
+    this.#fakeCvs = this.#fakeCvs.filter((c) => c.id !== cv.id);
     return exists;
   }
 }
