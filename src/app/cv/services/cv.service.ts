@@ -16,4 +16,16 @@ export class CvService {
   getCvs() {
     return this.#cvs.asReadonly();
   }
+
+  /** Retourne le cv d'id donné, ou undefined s'il n'existe pas */
+  getCvById(id: number): Cv | undefined {
+    return this.#cvs().find((cv) => cv.id === id);
+  }
+
+  /** Supprime un cv de la liste */
+  deleteCv(cv: Cv): boolean {
+    const exists = this.#cvs().some((c) => c.id === cv.id);
+    this.#cvs.update((cvs) => cvs.filter((c) => c.id !== cv.id));
+    return exists;
+  }
 }

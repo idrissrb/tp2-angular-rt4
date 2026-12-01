@@ -14,7 +14,7 @@ import { Embauche } from '../embauche/embauche';
   selector: 'app-cv',
   imports: [Liste, Detail, Embauche],
   template: `
-    <h3>Exercices 3, 5 et 9 : CvTech</h3>
+    <h3>CvTech</h3>
     <div class="row g-3">
       <div class="col-md-6">
         <app-liste [cvs]="cvs()" [selectedCv]="selectedCv()" (selectCv)="onSelectCv($event)" />

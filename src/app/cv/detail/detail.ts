@@ -1,4 +1,5 @@
 import { Component, inject, input } from '@angular/core';
+import { Router } from '@angular/router';
 import { Cv } from '../model/cv';
 import { EmbaucheService } from '../services/embauche.service';
 
@@ -20,8 +21,10 @@ import { EmbaucheService } from '../services/embauche.service';
           <li class="list-group-item">Cin : {{ cv().cin }}</li>
         </ul>
       </div>
-      <div class="card-footer">
+      <div class="card-footer d-flex justify-content-center gap-2">
         <button class="btn btn-primary" (click)="embaucher()">embaucher</button>
+        <!-- Exercice TP2 : envoie vers la page détails du cv -->
+        <button class="btn btn-outline-primary" (click)="showDetails()">Détails</button>
       </div>
     </div>
   `,
@@ -31,10 +34,15 @@ import { EmbaucheService } from '../services/embauche.service';
 })
 export class Detail {
   private embaucheService = inject(EmbaucheService);
+  private router = inject(Router);
 
   cv = input.required<Cv>();
 
   embaucher() {
     this.embaucheService.embaucher(this.cv());
+  }
+
+  showDetails() {
+    this.router.navigate(['cv', this.cv().id]);
   }
 }

@@ -1,0 +1,21 @@
+@if (cv(); as cv) {
+  <div class="card text-center mx-auto" style="max-width: 500px">
+    <div class="card-header">
+      <h4 class="mb-0">Détails du cv</h4>
+    </div>
+    <div class="card-body">
+      <img class="rounded-circle mb-3 avatar" [src]="cv.path || 'images/cv.svg'" [alt]="cv.firstname" />
+      <h5 class="card-title">{{ cv.firstname }} {{ cv.name }}</h5>
+      <h6 class="card-subtitle mb-3 text-muted">{{ cv.job }}</h6>
+      <ul class="list-group list-group-flush text-start">
+        <li class="list-group-item">Id : {{ cv.id }}</li>
+        <li class="list-group-item">Age : {{ cv.age }} ans</li>
+        <li class="list-group-item">Cin : {{ cv.cin }}</li>
+      </ul>
+    </div>
+    <div class="card-footer d-flex justify-content-between">
+      <a class="btn btn-secondary" routerLink="/cv">Retour</a>
+      <button type="button" class="btn btn-danger" (click)="deleteCv(cv)">Delete</button>
+    </div>
+  </div>
+}
