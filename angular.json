@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "tp1-angular": {
+    "tp2-angular": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:class": {
@@ -81,10 +81,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "tp1-angular:build:production"
+              "buildTarget": "tp2-angular:build:production"
             },
             "development": {
-              "buildTarget": "tp1-angular:build:development"
+              "buildTarget": "tp2-angular:build:development"
             }
           },
           "defaultConfiguration": "development"
