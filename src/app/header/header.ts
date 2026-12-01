@@ -17,5 +17,6 @@ export class Header {
     { path: '/rainbow', label: 'Rainbow' },
     { path: '/todo', label: 'Todo' },
     { path: '/week-todo', label: 'Week Todo' },
+    { path: '/login', label: 'Login' },
   ];
 }

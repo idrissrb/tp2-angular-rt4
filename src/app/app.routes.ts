@@ -7,6 +7,7 @@ import { TodoComponent } from './todo/todo';
 import { WeekTodo } from './week-todo/week-todo';
 import { NotFound } from './not-found/not-found';
 import { CV_ROUTES } from './cv/cv.routes';
+import { Login } from './auth/login/login';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'cv', pathMatch: 'full' },
@@ -18,6 +19,7 @@ export const routes: Routes = [
   { path: 'rainbow', component: RainbowDemo },
   { path: 'todo', component: TodoComponent },
   { path: 'week-todo', component: WeekTodo },
+  { path: 'login', component: Login },
   // route joker : toute route inexistante
   { path: '**', component: NotFound },
 ];

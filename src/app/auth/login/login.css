@@ -1,0 +1,9 @@
+/*
+ * Les classes ng-* sont ajoutées automatiquement par provideSignalFormsConfig (NG_STATUS_CLASSES).
+ * Un champ invalide a une bordure rouge, mais un champ vide et non encore modifié (pristine)
+ * ne l'a que s'il a été touché.
+ */
+input.ng-invalid.ng-touched,
+input.ng-invalid.ng-dirty {
+  border: 2px solid red;
+}

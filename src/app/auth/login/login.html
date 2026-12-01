@@ -1,0 +1,20 @@
+<div class="card mx-auto" style="max-width: 500px">
+  <div class="card-body">
+    <h4 class="card-title mb-3">Authentification</h4>
+
+    <form [formRoot]="loginForm" (submit)="login()" novalidate>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input id="email" type="email" class="form-control" [formField]="loginForm.email" />
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input id="password" type="password" class="form-control" [formField]="loginForm.password" />
+      </div>
+
+      <!-- binding sur la propriété disabled : cliquable uniquement si le formulaire est valide -->
+      <button type="submit" class="btn btn-success" [disabled]="loginForm().invalid()">Envoyer</button>
+    </form>
+  </div>
+</div>
