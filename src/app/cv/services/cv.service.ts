@@ -1,5 +1,5 @@
 import { inject, Service } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Cv } from '../model/cv';
 import { API } from '../../config/api.config';
@@ -36,6 +36,12 @@ export class CvService {
   /** Récupère un cv depuis l'API */
   getCvById(id: number): Observable<Cv> {
     return this.http.get<Cv>(API.cv + id);
+  }
+
+  /** Supprime un cv via l'API : nécessite d'être authentifié (token) */
+  deleteCv(id: number): Observable<unknown> {
+    const params = new HttpParams().set('access_token', localStorage.getItem('token') ?? '');
+    return this.http.delete(API.cv + id, { params });
   }
 
   /** Supprime un FakeCv */

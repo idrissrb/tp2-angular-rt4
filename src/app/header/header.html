@@ -7,4 +7,15 @@
       </li>
     }
   </ul>
+  <ul class="navbar-nav ms-auto">
+    @if (authService.isAuthenticated()) {
+      <li class="nav-item">
+        <button type="button" class="nav-link btn btn-link" (click)="logout()">Logout</button>
+      </li>
+    } @else {
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/login" routerLinkActive="active">Login</a>
+      </li>
+    }
+  </ul>
 </nav>

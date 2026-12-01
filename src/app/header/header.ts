@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../auth/auth.service';
+import { ToastService } from '../toast/toast.service';
 
 /** Header de l'application : affiche l'ensemble des liens */
 @Component({
@@ -9,6 +11,10 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './header.css',
 })
 export class Header {
+  private router = inject(Router);
+  private toastService = inject(ToastService);
+  protected authService = inject(AuthService);
+
   readonly links = [
     { path: '/cv', label: 'Cv' },
     { path: '/color', label: 'Color' },
@@ -17,6 +23,11 @@ export class Header {
     { path: '/rainbow', label: 'Rainbow' },
     { path: '/todo', label: 'Todo' },
     { path: '/week-todo', label: 'Week Todo' },
-    { path: '/login', label: 'Login' },
   ];
+
+  logout() {
+    this.authService.logout();
+    this.toastService.show('Vous êtes déconnecté', 'info');
+    this.router.navigate(['login']);
+  }
 }

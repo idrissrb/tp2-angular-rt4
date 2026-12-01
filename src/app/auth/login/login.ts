@@ -1,6 +1,9 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { email, form, FormField, FormRoot, minLength, required } from '@angular/forms/signals';
 import { blacklist } from '../validators/blacklist.validator';
+import { AuthService } from '../auth.service';
+import { ToastService } from '../../toast/toast.service';
 
 /** Formulaire d'authentification (Signal Forms) */
 @Component({
@@ -10,6 +13,12 @@ import { blacklist } from '../validators/blacklist.validator';
   styleUrl: './login.css',
 })
 export class Login {
+  private authService = inject(AuthService);
+  private toastService = inject(ToastService);
+  private router = inject(Router);
+
+  /** Message d'erreur affiché à l'utilisateur (échec du login) */
+  protected readonly errorMessage = signal('');
   // 1. le signal qui porte la valeur du formulaire
   private readonly credentials = signal({
     email: '',
@@ -30,6 +39,14 @@ export class Login {
   });
 
   login() {
-    console.log(this.credentials());
+    if (this.loginForm().invalid()) return;
+    this.errorMessage.set('');
+    this.authService.login(this.credentials()).subscribe({
+      next: () => {
+        this.toastService.show('Vous êtes connecté', 'success');
+        this.router.navigate(['cv']);
+      },
+      error: () => this.errorMessage.set('Email ou mot de passe incorrect'),
+    });
   }
 }
