@@ -1,6 +1,7 @@
-# TP1 Angular – RT4 2026/2027
+# TP2 Angular – RT4 2026/2027
 
-Projet Angular 22 (composants standalone, signaux, nouveau control flow) regroupant tous les exercices du TP1.
+Projet Angular 22 (composants standalone, signaux, nouveau control flow) regroupant tous les exercices du TP2 (routing, formulaires Signal Forms, API, authentification).
+Ce projet part du code du TP1.
 
 ## Lancer le projet
 
@@ -17,24 +18,24 @@ Puis ouvrir http://localhost:4200 et naviguer via la barre de menu.
 
 | Ex. | Sujet | Emplacement |
 |-----|-------|-------------|
-| 1 | Color : couleur d'un div via un input (`#ref`, `[style.backgroundColor]`) | `src/app/color` |
-| 2 | Calcul du prix TTC avec remises (`signal`, `computed`, `ngModel`) | `src/app/ttc` |
-| 3 | CvTech : Cv → Liste → Item / Detail (`input()`, `output()`) | `src/app/cv` |
-| 4 | Mini Word (`ngStyle`) | `src/app/mini-word` |
-| 5 | Liste des cvs aux couleurs alternées (`ngClass`, `$even`/`$odd`) | `src/app/cv/liste` |
-| 6 | Directive arc-en-ciel (`host`, keyup, sélecteur `input[appRainbow]`) | `src/app/rainbow` |
-| 7 | TodoService, modèle Todo et composant | `src/app/todo` |
-| 8 | WeekTodo (DI hiérarchique : un TodoService par colonne) | `src/app/week-todo` |
-| 9 | CvService, EmbaucheService, liste des embauchés et toast de budget | `src/app/cv/services`, `src/app/cv/embauche`, `src/app/toast` |
+| 1 | Composant Header et routing de l'application | `src/app/header`, `src/app/app.routes.ts`, `src/app/not-found` |
+| 2 | Page détail d'un cv avec suppression | `src/app/cv/details-cv` |
+| 3 | Récupération des cvs via l'API (FakeCvs en secours) et toast d'erreur | `src/app/cv/services`, `src/app/config` |
+| 4 | Formulaire d'authentification avec les Signal Forms | `src/app/auth/login` |
+| 5 | Messages d'erreur sous les champs du formulaire | `src/app/auth/login` |
+| 6 | Validateur personnalisé des emails blacklistés | `src/app/auth/validators` |
+| 7 | Login via l'API, token dans le localStorage, suppression via l'API | `src/app/auth/auth.service.ts` |
+| 8 | Guards `authGuard` et `guestGuard` | `src/app/auth/guards` |
+| 9 | Intercepteur qui ajoute le token aux requêtes | `src/app/auth/auth.interceptor.ts` |
 
 ## Équipe
 
 | Membre (GitHub) | Travail |
 |-----------------|---------|
-| [@RayenGuedrii](https://github.com/RayenGuedrii) | Exercices 1 et 2 |
-| [@faressjebali](https://github.com/faressjebali) | Exercice 3 |
-| [@khalilchikhaoui00](https://github.com/khalilchikhaoui00) | Exercices 4 et 5 |
-| [@Ala-Bouzidi](https://github.com/Ala-Bouzidi) | Exercice 6 |
-| [@exotic-zenith](https://github.com/exotic-zenith) | Exercice 7 |
-| [@dhiyalakhdhar](https://github.com/dhiyalakhdhar) | Exercice 8 |
-| [@idrissrb](https://github.com/idrissrb) | Initialisation du projet et exercice 9 |
+| [@RayenGuedrii](https://github.com/RayenGuedrii) | Exercice 1 |
+| [@faressjebali](https://github.com/faressjebali) | Exercices 2 et 3 |
+| [@khalilchikhaoui00](https://github.com/khalilchikhaoui00) | Exercice 4 |
+| [@idrissrb](https://github.com/idrissrb) | Initialisation du projet, exercices 5 et 6 |
+| [@Ala-Bouzidi](https://github.com/Ala-Bouzidi) | Exercice 7 |
+| [@exotic-zenith](https://github.com/exotic-zenith) | Exercice 8 |
+| [@dhiyalakhdhar](https://github.com/dhiyalakhdhar) | Exercice 9 |
