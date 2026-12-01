@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { email, form, FormField, FormRoot, minLength, required } from '@angular/forms/signals';
+import { blacklist } from '../validators/blacklist.validator';
 
 /** Formulaire d'authentification (Signal Forms) */
 @Component({
@@ -19,6 +20,8 @@ export class Login {
   protected readonly loginForm = form(this.credentials, (form) => {
     required(form.email, { message: "L'email est obligatoire" });
     email(form.email, { message: "L'email n'est pas valide" });
+    // validateur personnalisé
+    blacklist(form.email);
     required(form.password, { message: 'Le mot de passe est obligatoire' });
     minLength(form.password, 4, {
       message: (password) =>
