@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { email, form, FormField, FormRoot, minLength, required } from '@angular/forms/signals';
 import { blacklist } from '../validators/blacklist.validator';
 import { AuthService } from '../auth.service';
@@ -16,6 +16,7 @@ export class Login {
   private authService = inject(AuthService);
   private toastService = inject(ToastService);
   private router = inject(Router);
+  private acr = inject(ActivatedRoute);
 
   /** Message d'erreur affiché à l'utilisateur (échec du login) */
   protected readonly errorMessage = signal('');
@@ -44,7 +45,9 @@ export class Login {
     this.authService.login(this.credentials()).subscribe({
       next: () => {
         this.toastService.show('Vous êtes connecté', 'success');
-        this.router.navigate(['cv']);
+        // retour à la page demandée avant le login (envoyée par l'authGuard), sinon la liste
+        const returnUrl = this.acr.snapshot.queryParams['returnUrl'] ?? 'cv';
+        this.router.navigate([returnUrl]);
       },
       error: () => this.errorMessage.set('Email ou mot de passe incorrect'),
     });

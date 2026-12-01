@@ -8,6 +8,7 @@ import { WeekTodo } from './week-todo/week-todo';
 import { NotFound } from './not-found/not-found';
 import { CV_ROUTES } from './cv/cv.routes';
 import { Login } from './auth/login/login';
+import { guestGuard } from './auth/guards/guest.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'cv', pathMatch: 'full' },
@@ -19,7 +20,7 @@ export const routes: Routes = [
   { path: 'rainbow', component: RainbowDemo },
   { path: 'todo', component: TodoComponent },
   { path: 'week-todo', component: WeekTodo },
-  { path: 'login', component: Login },
+  { path: 'login', component: Login, canActivate: [guestGuard] },
   // route joker : toute route inexistante
   { path: '**', component: NotFound },
 ];
